@@ -1,0 +1,16 @@
+{
+  "pilot_haiku_session_format": 0.00230904,
+  "pilot_haiku_resume_synthetic": 0.00112827,
+  "pilot_haiku_compact_print_mode": 0.002057615,
+  "measure1_none_haiku": 0.00103717,
+  "measure1_long_haiku": 0.11699685,
+  "measure2_short_haiku": 0.00679127,
+  "measure2_medium_haiku": 0.01703167,
+  "measure2_long_haiku": 0.14905485,
+  "measure3_short_haiku": 0.00679897,
+  "measure3_medium_haiku": 0.09037785,
+  "measure3_long_haiku": 0.15454385,
+  "discarded_prep_compact_sonnet_v0_history": 0.3540309,
+  "discarded_prep_agentnote_sonnet_v0_history": 0.6430269,
+  "discarded_pilot_long_long_sonnet_v0_history_rounded": 0.690
+}

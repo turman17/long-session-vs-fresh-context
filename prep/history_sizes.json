@@ -1,0 +1,8 @@
+{
+  "note": "Output of measure.py (haiku, default tool set, 'Reply with just OK'): total context of the first call. History size = context - none. Copied from the measure runs' printed output (runs 1 and 3 in extra_costs.json).",
+  "none": 17258,
+  "short": 45897,
+  "medium": 102335,
+  "long": 166251,
+  "history_tokens": {"short": 28639, "medium": 85077, "long": 148993}
+}

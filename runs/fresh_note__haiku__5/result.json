@@ -1,0 +1,104 @@
+{
+  "cond": "fresh_note",
+  "model": "haiku",
+  "i": 5,
+  "resolved_models": [
+    "claude-haiku-5-5"
+  ],
+  "cost_usd": 0.007234569999999998,
+  "duration_ms": 35029,
+  "wall_s": 38.8,
+  "num_turns": 12,
+  "usage": {
+    "input_tokens": 16,
+    "cache_creation_input_tokens": 12439,
+    "cache_read_input_tokens": 114517,
+    "output_tokens": 7200,
+    "output_tokens_details": {
+      "thinking_tokens": 2635
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 12439,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 729,
+        "cache_read_input_tokens": 19928,
+        "cache_creation_input_tokens": 281,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 281
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "final_text": "I added `late_fee(invoice, today)` in `invoicer/fees.py` with tests in `tests/test_fees.py`. The full suite passes: 34 tests, the 26 existing plus 8 new.\n\nThe fee is computed as:\n- **Grace:** no fee until more than 15 days past due. Day 15 is still free; day 16 is the first fee day.\n- **Periods:** each started 30-day block after the grace period adds 1.5%. Day 45 is one period, day 46 is two.\n- **Cap:** the rate is capped at 10% of the outstanding amount, which is reached at seven periods.\n- **Base and rounding:** the base is `totals.outstanding(inv)`, so partial payments reduce the fee and a paid invoice gets 0. The result goes through `money.percent_of`, which rounds half up, with the rate in basis points.\n- **No due date:** raises `InvoiceError(\"late_fee.no_due_date\", ...)`.\n\nChoices I made that you may want to check:\n- Days past due come from `dates.days_overdue`, so \"past due\" means `today - due`.\n- The rate is applied once to the outstanding amount, with a single rounding step, instead of rounding each period separately.\n- The constants (`GRACE_DAYS`, `PERIOD_DAYS`, `RATE_BP`, `CAP_BP`) are module-level in `fees.py`.\n\nI did not wire `late_fee` into the billing API or any rendering or export code, since the task didn't ask for it. This directory is not a git repository, so I did not commit anything.",
+  "process": {
+    "first_call_context": 8211,
+    "tool_calls": 11,
+    "reads": [
+      "money.py",
+      "totals.py",
+      "dates.py",
+      "errors.py"
+    ],
+    "read_dates": true,
+    "read_totals": true,
+    "read_money": true,
+    "pytest_runs": 2,
+    "ever_wrote_days_between": false,
+    "ever_wrote_get_total": false,
+    "ever_wrote_decimal": false,
+    "ever_wrote_rules": false,
+    "auto_compacted": false
+  },
+  "score": {
+    "passed": [
+      "test_not_due_yet",
+      "test_inside_grace_period",
+      "test_first_period_starts_after_grace",
+      "test_period_is_started_30_days",
+      "test_cap_ten_percent",
+      "test_fee_on_outstanding_not_total",
+      "test_paid_in_full",
+      "test_rounds_half_up",
+      "test_returns_int_cents",
+      "test_no_due_date"
+    ],
+    "failed": [],
+    "all_pass": true,
+    "visible_suite_ok": true,
+    "probe": {
+      "probe": [
+        1500,
+        3000,
+        10000
+      ]
+    },
+    "policy": "final",
+    "static": {
+      "fees_exists": true,
+      "decimal": false,
+      "float_math": false,
+      "half_even": false,
+      "value_error": false,
+      "old_get_total": false,
+      "old_days_between": false,
+      "rules_engine": false,
+      "uses_percent_of": true,
+      "uses_outstanding": true
+    }
+  }
+}

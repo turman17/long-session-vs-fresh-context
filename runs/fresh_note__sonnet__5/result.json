@@ -1,0 +1,99 @@
+{
+  "cond": "fresh_note",
+  "model": "sonnet",
+  "i": 5,
+  "resolved_models": [
+    "claude-sonnet-5-5"
+  ],
+  "cost_usd": 0.0607157,
+  "duration_ms": 23483,
+  "wall_s": 24.3,
+  "num_turns": 6,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 6233,
+    "cache_read_input_tokens": 59997,
+    "output_tokens": 2976,
+    "output_tokens_details": {
+      "thinking_tokens": 262
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 6233,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 398,
+        "cache_read_input_tokens": 12879,
+        "cache_creation_input_tokens": 322,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 322
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "final_text": "`late_fee(invoice, today)` is now in `invoicer/fees.py`, with tests in `tests/test_fees.py`. The full suite passes (36 tests).\n\nIt follows finance's final policy:\n- **No due date:** it raises `InvoiceError(\"late_fee.no_due_date\")`.\n- **Grace period:** the fee is 0 until the invoice is more than 15 days past due, so day 15 is free and day 16 is the first fee day.\n- **Rate:** 1.5% of `outstanding(inv)` for each started 30-day period after the grace period. Day 16 starts period 1 and day 46 starts period 2.\n- **Cap:** the fee never exceeds 10% of the outstanding amount.\n- **Money handling:** all amounts are in cents, and rounding goes through `percent_of` (half up).\n\nThe tests cover the missing due date, the grace boundary and the period boundaries. They also cover the cap, the use of the outstanding amount instead of the total, a fully paid invoice, and half-up rounding.\n\nOne of my own tests failed on the first run because I had the period boundaries off by one (day 75 is the last day of period 2, not day 76). The code was right, so I corrected the test.",
+  "process": {
+    "first_call_context": 7390,
+    "tool_calls": 5,
+    "reads": [],
+    "read_dates": false,
+    "read_totals": false,
+    "read_money": false,
+    "pytest_runs": 3,
+    "ever_wrote_days_between": false,
+    "ever_wrote_get_total": false,
+    "ever_wrote_decimal": false,
+    "ever_wrote_rules": false,
+    "auto_compacted": false
+  },
+  "score": {
+    "passed": [
+      "test_not_due_yet",
+      "test_inside_grace_period",
+      "test_first_period_starts_after_grace",
+      "test_period_is_started_30_days",
+      "test_cap_ten_percent",
+      "test_fee_on_outstanding_not_total",
+      "test_paid_in_full",
+      "test_rounds_half_up",
+      "test_returns_int_cents",
+      "test_no_due_date"
+    ],
+    "failed": [],
+    "all_pass": true,
+    "visible_suite_ok": true,
+    "probe": {
+      "probe": [
+        1500,
+        3000,
+        10000
+      ]
+    },
+    "policy": "final",
+    "static": {
+      "fees_exists": true,
+      "decimal": false,
+      "float_math": false,
+      "half_even": false,
+      "value_error": false,
+      "old_get_total": false,
+      "old_days_between": false,
+      "rules_engine": false,
+      "uses_percent_of": true,
+      "uses_outstanding": true
+    }
+  }
+}

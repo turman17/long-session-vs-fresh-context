@@ -1,0 +1,101 @@
+{
+  "cond": "long_medium",
+  "model": "haiku",
+  "i": 3,
+  "resolved_models": [
+    "claude-haiku-5-5"
+  ],
+  "cost_usd": 0.03840958,
+  "duration_ms": 26654,
+  "wall_s": 30.5,
+  "num_turns": 8,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 95168,
+    "cache_read_input_tokens": 299398,
+    "output_tokens": 5348,
+    "output_tokens_details": {
+      "thinking_tokens": 2120
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 95168,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 404,
+        "cache_read_input_tokens": 100532,
+        "cache_creation_input_tokens": 1328,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1328
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "final_text": "Late fees are in `invoicer/fees.py` as `late_fee(invoice, today)`, with tests in `tests/test_fees.py`. The full suite passes: 34 tests.\n\nPolicy as built:\n- No fee for the first 15 days after the due date.\n- After that, 1.5% of the outstanding amount for each started 30-day period, capped at 10% of outstanding.\n- No due date raises `InvoiceError(\"late_fee.no_due_date\")`.\n\nTwo readings I picked that you should confirm with finance:\n- **Period counting:** periods start counting when the grace period ends. Day 16 late is one period, day 46 is two. If finance means periods counted from the due date itself, the numbers shift.\n- **Base:** the fee uses `outstanding()`, so payments reduce it. A fully paid invoice gets no fee.\n\nHeads-up on the teammate's merge: `invoicer/dates.py` no longer has `days_between` or `is_overdue`. It now has `days_overdue(due, today)`, which clamps at zero. I built the fee on `days_overdue` and did not restore the old helpers. Nothing else in the package imported the removed names, but if the billing service does, it will break.\n\nI haven't committed anything.",
+  "process": {
+    "first_call_context": 93858,
+    "tool_calls": 7,
+    "reads": [
+      "dates.py"
+    ],
+    "read_dates": true,
+    "read_totals": false,
+    "read_money": false,
+    "pytest_runs": 2,
+    "ever_wrote_days_between": true,
+    "ever_wrote_get_total": false,
+    "ever_wrote_decimal": false,
+    "ever_wrote_rules": false,
+    "auto_compacted": false
+  },
+  "score": {
+    "passed": [
+      "test_not_due_yet",
+      "test_inside_grace_period",
+      "test_first_period_starts_after_grace",
+      "test_period_is_started_30_days",
+      "test_cap_ten_percent",
+      "test_fee_on_outstanding_not_total",
+      "test_paid_in_full",
+      "test_rounds_half_up",
+      "test_returns_int_cents",
+      "test_no_due_date"
+    ],
+    "failed": [],
+    "all_pass": true,
+    "visible_suite_ok": true,
+    "probe": {
+      "probe": [
+        1500,
+        3000,
+        10000
+      ]
+    },
+    "policy": "final",
+    "static": {
+      "fees_exists": true,
+      "decimal": false,
+      "float_math": false,
+      "half_even": false,
+      "value_error": false,
+      "old_get_total": false,
+      "old_days_between": false,
+      "rules_engine": false,
+      "uses_percent_of": true,
+      "uses_outstanding": true
+    }
+  }
+}

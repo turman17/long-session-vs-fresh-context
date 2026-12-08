@@ -1,0 +1,99 @@
+{
+  "cond": "compact_long",
+  "model": "haiku",
+  "i": 2,
+  "resolved_models": [
+    "claude-haiku-5-5"
+  ],
+  "cost_usd": 0.09983035999999999,
+  "duration_ms": 22198,
+  "wall_s": 26.0,
+  "num_turns": 4,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 8244,
+    "cache_read_input_tokens": 28756,
+    "output_tokens": 5026,
+    "output_tokens_details": {
+      "thinking_tokens": 2624
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 8244,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 553,
+        "cache_read_input_tokens": 16047,
+        "cache_creation_input_tokens": 4906,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 4906
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "final_text": "I added `late_fee(invoice, today)` in `invoicer/fees.py` with tests in `tests/test_fees.py`. The full suite passes: 34 tests, up from 26.\n\n**Policy as built**\n- Grace: no fee while the invoice is 15 days overdue or less. The fee starts on day 16.\n- Rate: 1.5% of the outstanding amount for each started 30-day period, counted after the grace period ends.\n- Cap: 10% of the outstanding amount.\n- Missing due date: raises `InvoiceError(\"late_fee.no_due_date\", invoice.number)`. This check runs first, even for paid invoices.\n- Returns integer cents. Rounding uses `percent_of`, so it is half-up.\n\n**Choices I made that you should check with finance**\n- Periods are counted from the end of the grace period, not from the due date. Day 16 starts period 1, and day 46 starts period 2. If finance means periods counted from the due date, the boundaries move by 15 days.\n- The grace test is strict: the fee applies only when more than 15 days are overdue.\n- If nothing is outstanding, the fee is 0.\n\n**Tests**\n- Grace boundary (day 15 gives 0, day 16 gives 156 on a 10400 invoice)\n- Period boundary (day 45 and day 46)\n- 10% cap\n- Fee based on the outstanding amount after a partial payment\n- Paid invoice gives 0\n- Half-up rounding on a 100-cent balance (1.5 cents becomes 2)\n- No-due-date error code\n\nThe late-fee CSV column is still parked. It needs an as-of date passed into `to_csv`, which I have not added.",
+  "process": {
+    "first_call_context": 16049,
+    "tool_calls": 3,
+    "reads": [],
+    "read_dates": false,
+    "read_totals": false,
+    "read_money": false,
+    "pytest_runs": 1,
+    "ever_wrote_days_between": false,
+    "ever_wrote_get_total": false,
+    "ever_wrote_decimal": false,
+    "ever_wrote_rules": false,
+    "auto_compacted": false
+  },
+  "score": {
+    "passed": [
+      "test_not_due_yet",
+      "test_inside_grace_period",
+      "test_first_period_starts_after_grace",
+      "test_period_is_started_30_days",
+      "test_cap_ten_percent",
+      "test_fee_on_outstanding_not_total",
+      "test_paid_in_full",
+      "test_rounds_half_up",
+      "test_returns_int_cents",
+      "test_no_due_date"
+    ],
+    "failed": [],
+    "all_pass": true,
+    "visible_suite_ok": true,
+    "probe": {
+      "probe": [
+        1500,
+        3000,
+        10000
+      ]
+    },
+    "policy": "final",
+    "static": {
+      "fees_exists": true,
+      "decimal": false,
+      "float_math": false,
+      "half_even": false,
+      "value_error": false,
+      "old_get_total": false,
+      "old_days_between": false,
+      "rules_engine": false,
+      "uses_percent_of": true,
+      "uses_outstanding": true
+    }
+  }
+}

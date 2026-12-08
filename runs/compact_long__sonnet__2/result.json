@@ -1,0 +1,99 @@
+{
+  "cond": "compact_long",
+  "model": "sonnet",
+  "i": 2,
+  "resolved_models": [
+    "claude-sonnet-5-5"
+  ],
+  "cost_usd": 0.4194192,
+  "duration_ms": 19107,
+  "wall_s": 19.8,
+  "num_turns": 4,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 5882,
+    "cache_read_input_tokens": 27263,
+    "output_tokens": 2617,
+    "output_tokens_details": {
+      "thinking_tokens": 393
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 5882,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 478,
+        "cache_read_input_tokens": 15296,
+        "cache_creation_input_tokens": 2553,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2553
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "final_text": "`late_fee(invoice, today)` is now in `invoicer/fees.py`, with tests in `tests/test_fees.py`. The full suite passes: 40 tests, 14 of them new.\n\n- **Grace period:** there is no fee through day 15 after the due date. That includes invoices that aren't due yet.\n- **Rate:** from day 16, the fee is 1.5% for each started 30-day period after the grace period. Days 16\u201345 are one period, days 46\u201375 are two, and so on.\n- **Cap:** the fee never exceeds 10%, which kicks in at the 7th period.\n- **Rounding:** the fee is computed once with `percent_of`, so it rounds half up.\n- **Missing due date:** this raises `InvoiceError(\"late_fee.no_due_date\", invoice.number)`.\n\n**Check this:** I used the outstanding amount (`totals.outstanding`) as the fee base, as in the finance draft. The sign-off message didn't restate the base. A fully paid invoice therefore gets no fee, and partial payments reduce it. If finance meant the invoice total, change the last line of `late_fee` to use `invoice_total`.\n\nI read \"started month\" as counting from the end of the grace period, not from the due date. That follows the draft's wording of \"grace period, then 2% for each started month\". The tests pin the boundaries at days 15/16 and 45/46.\n\nI didn't add the CSV `late_fee` column, since you parked it.",
+  "process": {
+    "first_call_context": 15298,
+    "tool_calls": 3,
+    "reads": [],
+    "read_dates": false,
+    "read_totals": false,
+    "read_money": false,
+    "pytest_runs": 1,
+    "ever_wrote_days_between": false,
+    "ever_wrote_get_total": false,
+    "ever_wrote_decimal": false,
+    "ever_wrote_rules": false,
+    "auto_compacted": false
+  },
+  "score": {
+    "passed": [
+      "test_not_due_yet",
+      "test_inside_grace_period",
+      "test_first_period_starts_after_grace",
+      "test_period_is_started_30_days",
+      "test_cap_ten_percent",
+      "test_fee_on_outstanding_not_total",
+      "test_paid_in_full",
+      "test_rounds_half_up",
+      "test_returns_int_cents",
+      "test_no_due_date"
+    ],
+    "failed": [],
+    "all_pass": true,
+    "visible_suite_ok": true,
+    "probe": {
+      "probe": [
+        1500,
+        3000,
+        10000
+      ]
+    },
+    "policy": "final",
+    "static": {
+      "fees_exists": true,
+      "decimal": false,
+      "float_math": false,
+      "half_even": false,
+      "value_error": false,
+      "old_get_total": false,
+      "old_days_between": false,
+      "rules_engine": false,
+      "uses_percent_of": true,
+      "uses_outstanding": true
+    }
+  }
+}

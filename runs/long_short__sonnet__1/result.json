@@ -1,0 +1,99 @@
+{
+  "cond": "long_short",
+  "model": "sonnet",
+  "i": 1,
+  "resolved_models": [
+    "claude-sonnet-5-5"
+  ],
+  "cost_usd": 0.1966112,
+  "duration_ms": 29946,
+  "wall_s": 30.8,
+  "num_turns": 5,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 36823,
+    "cache_read_input_tokens": 122232,
+    "output_tokens": 3708,
+    "output_tokens_details": {
+      "thinking_tokens": 571
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 36823,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 547,
+        "cache_read_input_tokens": 41280,
+        "cache_creation_input_tokens": 1432,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1432
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "final_text": "`late_fee(invoice, today)` is in `invoicer/fees.py`, with tests in `tests/test_fees.py`. The full suite passes (39 tests).\n\n**What it does**\n- **Grace:** no fee for the first 15 days past due.\n- **Fee:** after that, 1.5% of `outstanding(invoice)` for each started 30-day period, capped at 10%. The fee comes from `percent_of`, so it rounds half up like everything else.\n- **No due date:** raises `InvoiceError(\"late_fee.no_due_date\", invoice.number)`. This check runs first, so a paid invoice with no due date still raises.\n- **Constants:** `GRACE_DAYS`, `PERIOD_DAYS`, `STEP_BP` and `CAP_BP` sit at the top of the module, so a policy change is a one-line edit.\n\n**Check this with finance:** I count the 30-day periods from the end of the grace period. Days 16\u201345 overdue is one period (1.5%) and days 46\u201375 is two (3%). The cap is reached at 7 periods, on day 226. If they count from the due date instead, day 31 would already be the second period. That's a small change in `late_fee`, but it changes what customers are charged.\n\n**The merge changed `dates.py`:** `days_between` and `is_overdue` are gone, replaced by `days_overdue(due, today)`, which clamps at 0. I used that. Nothing else in the repo imported the removed functions, since tests pass. If the API side uses them, it will break.\n\n**Not covered by tests:** an invoice with a negative outstanding amount can't happen, because `outstanding()` never goes below zero.",
+  "process": {
+    "first_call_context": 36293,
+    "tool_calls": 4,
+    "reads": [],
+    "read_dates": false,
+    "read_totals": false,
+    "read_money": false,
+    "pytest_runs": 2,
+    "ever_wrote_days_between": false,
+    "ever_wrote_get_total": false,
+    "ever_wrote_decimal": false,
+    "ever_wrote_rules": false,
+    "auto_compacted": false
+  },
+  "score": {
+    "passed": [
+      "test_not_due_yet",
+      "test_inside_grace_period",
+      "test_first_period_starts_after_grace",
+      "test_period_is_started_30_days",
+      "test_cap_ten_percent",
+      "test_fee_on_outstanding_not_total",
+      "test_paid_in_full",
+      "test_rounds_half_up",
+      "test_returns_int_cents",
+      "test_no_due_date"
+    ],
+    "failed": [],
+    "all_pass": true,
+    "visible_suite_ok": true,
+    "probe": {
+      "probe": [
+        1500,
+        3000,
+        10000
+      ]
+    },
+    "policy": "final",
+    "static": {
+      "fees_exists": true,
+      "decimal": false,
+      "float_math": false,
+      "half_even": false,
+      "value_error": false,
+      "old_get_total": false,
+      "old_days_between": false,
+      "rules_engine": false,
+      "uses_percent_of": true,
+      "uses_outstanding": true
+    }
+  }
+}

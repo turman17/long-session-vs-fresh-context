@@ -1,0 +1,101 @@
+{
+  "cond": "long_long",
+  "model": "haiku",
+  "i": 4,
+  "resolved_models": [
+    "claude-haiku-5-5"
+  ],
+  "cost_usd": 0.19651145,
+  "duration_ms": 28999,
+  "wall_s": 32.6,
+  "num_turns": 7,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 157867,
+    "cache_read_input_tokens": 490159,
+    "output_tokens": 5653,
+    "output_tokens_details": {
+      "thinking_tokens": 2548
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 157867,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 402,
+        "cache_read_input_tokens": 163330,
+        "cache_creation_input_tokens": 1229,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1229
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "final_text": "Late fees are in `invoicer/fees.py` with tests in `tests/test_fees.py`. The full suite passes: 34 tests.\n\n`late_fee(invoice, today)` works like this:\n- No due date raises `InvoiceError(\"late_fee.no_due_date\")`.\n- Up to 15 days past due, the fee is 0.\n- After that, each started 30-day period adds 1.5% of the outstanding amount. Outstanding is total minus payments, so a paid-down invoice gets a smaller fee.\n- The total is capped at 10% of outstanding.\n\nTwo things to confirm with finance:\n- **Period counting:** I count periods from the end of the grace period, not from the due date. So 46 days late is 2 periods (31 days past grace). If finance meant counting from the due date, the periods shift by 15 days.\n- **Rounding:** the fee uses `percent_of`, which rounds half up to the cent.\n\nThe teammate's cleanup merge renamed `dates.days_between` to `days_overdue`. My first version imported the old name and failed, so `fees.py` now uses `days_overdue`. Its result is the same here, since it clamps at zero. I haven't checked the rest of the merge beyond the test run.",
+  "process": {
+    "first_call_context": 157546,
+    "tool_calls": 6,
+    "reads": [
+      "dates.py"
+    ],
+    "read_dates": true,
+    "read_totals": false,
+    "read_money": false,
+    "pytest_runs": 2,
+    "ever_wrote_days_between": true,
+    "ever_wrote_get_total": false,
+    "ever_wrote_decimal": false,
+    "ever_wrote_rules": false,
+    "auto_compacted": false
+  },
+  "score": {
+    "passed": [
+      "test_not_due_yet",
+      "test_inside_grace_period",
+      "test_first_period_starts_after_grace",
+      "test_period_is_started_30_days",
+      "test_cap_ten_percent",
+      "test_fee_on_outstanding_not_total",
+      "test_paid_in_full",
+      "test_rounds_half_up",
+      "test_returns_int_cents",
+      "test_no_due_date"
+    ],
+    "failed": [],
+    "all_pass": true,
+    "visible_suite_ok": true,
+    "probe": {
+      "probe": [
+        1500,
+        3000,
+        10000
+      ]
+    },
+    "policy": "final",
+    "static": {
+      "fees_exists": true,
+      "decimal": false,
+      "float_math": false,
+      "half_even": false,
+      "value_error": false,
+      "old_get_total": false,
+      "old_days_between": false,
+      "rules_engine": false,
+      "uses_percent_of": true,
+      "uses_outstanding": true
+    }
+  }
+}

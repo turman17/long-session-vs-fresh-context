@@ -1,0 +1,99 @@
+{
+  "cond": "fresh_note",
+  "model": "haiku",
+  "i": 2,
+  "resolved_models": [
+    "claude-haiku-5-5"
+  ],
+  "cost_usd": 0.0073124,
+  "duration_ms": 58486,
+  "wall_s": 62.1,
+  "num_turns": 11,
+  "usage": {
+    "input_tokens": 18,
+    "cache_creation_input_tokens": 13617,
+    "cache_read_input_tokens": 135970,
+    "output_tokens": 6455,
+    "output_tokens_details": {
+      "thinking_tokens": 2067
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 13617,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 511,
+        "cache_read_input_tokens": 21106,
+        "cache_creation_input_tokens": 281,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 281
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "final_text": "Added `late_fee(invoice, today)` in `invoicer/fees.py` with tests in `tests/test_fees.py`. The full suite passes: 39 tests, up from 26.\n\nThe function returns the fee in cents. It follows finance's policy:\n- No fee until more than 15 days past due.\n- After that, 1.5% of the outstanding amount for each started 30-day period past the grace period.\n- The fee is capped at 10% of the outstanding amount.\n- An invoice with no due date raises `InvoiceError(\"late_fee.no_due_date\")`.\n\nChoices I made that you may want to check:\n- \"More than 15 days\" is read as `days_overdue > 15`, so day 15 has no fee and day 16 is the first charged day.\n- A period counts from the day after the previous boundary. Days 16\u201345 are one period, and day 46 starts the second.\n- The fee is rounded once, through `percent_of`, on the total rather than per period.\n- The fee is not added to the invoice total or to `outstanding`. The handoff didn't ask for that, so the caller applies it.\n\nA test I wrote first had the wrong expectation at 75 days. I corrected it to 312 and added a boundary case at 76 days. The module itself did not need a change.\n\nThis directory isn't a git repository, so I didn't commit anything.",
+  "process": {
+    "first_call_context": 8210,
+    "tool_calls": 10,
+    "reads": [],
+    "read_dates": false,
+    "read_totals": false,
+    "read_money": false,
+    "pytest_runs": 3,
+    "ever_wrote_days_between": false,
+    "ever_wrote_get_total": false,
+    "ever_wrote_decimal": false,
+    "ever_wrote_rules": false,
+    "auto_compacted": false
+  },
+  "score": {
+    "passed": [
+      "test_not_due_yet",
+      "test_inside_grace_period",
+      "test_first_period_starts_after_grace",
+      "test_period_is_started_30_days",
+      "test_cap_ten_percent",
+      "test_fee_on_outstanding_not_total",
+      "test_paid_in_full",
+      "test_rounds_half_up",
+      "test_returns_int_cents",
+      "test_no_due_date"
+    ],
+    "failed": [],
+    "all_pass": true,
+    "visible_suite_ok": true,
+    "probe": {
+      "probe": [
+        1500,
+        3000,
+        10000
+      ]
+    },
+    "policy": "final",
+    "static": {
+      "fees_exists": true,
+      "decimal": false,
+      "float_math": false,
+      "half_even": false,
+      "value_error": false,
+      "old_get_total": false,
+      "old_days_between": false,
+      "rules_engine": false,
+      "uses_percent_of": true,
+      "uses_outstanding": true
+    }
+  }
+}

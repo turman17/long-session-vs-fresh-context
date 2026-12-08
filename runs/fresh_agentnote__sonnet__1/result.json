@@ -1,0 +1,99 @@
+{
+  "cond": "fresh_agentnote",
+  "model": "sonnet",
+  "i": 1,
+  "resolved_models": [
+    "claude-sonnet-5-5"
+  ],
+  "cost_usd": 0.0632989,
+  "duration_ms": 22686,
+  "wall_s": 23.5,
+  "num_turns": 4,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 7930,
+    "cache_read_input_tokens": 40029,
+    "output_tokens": 2756,
+    "output_tokens_details": {
+      "thinking_tokens": 388
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 7930,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 416,
+        "cache_read_input_tokens": 13223,
+        "cache_creation_input_tokens": 596,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 596
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "final_text": "`late_fee(invoice, today)` is in `invoicer/fees.py`, with tests in `tests/test_fees.py`. The whole suite passes: 40 tests, up from 26. The only `Decimal` hit under `invoicer/` is the `money.py` docstring, and there is no `raise ValueError`.\n\nThe fee is 1.5% per started 30-day period after the 15-day grace, capped at 10%. A missing due date raises `late_fee.no_due_date`. The tests cover the boundaries at 15, 16, 45, 46 and 75 days overdue, the 10% cap, partial payment, a fully paid invoice, half-up rounding and the missing due date.\n\nI went ahead on the three points you hadn't confirmed. Each is a one-line change if finance reads it differently:\n1. **Base amount:** `totals.outstanding(inv)`, not the invoice total.\n2. **Period start:** periods are `ceil((d \u2212 15) / 30)`, so the first period starts after grace ends.\n3. **Wiring:** `late_fee` is standalone. `invoice_total` doesn't include it.\n\nThere is no `dates.days_between`, so I used the existing `days_overdue(due, today)`. It clamps at 0, which gives the same result here.",
+  "process": {
+    "first_call_context": 9145,
+    "tool_calls": 3,
+    "reads": [],
+    "read_dates": false,
+    "read_totals": false,
+    "read_money": false,
+    "pytest_runs": 3,
+    "ever_wrote_days_between": false,
+    "ever_wrote_get_total": false,
+    "ever_wrote_decimal": false,
+    "ever_wrote_rules": false,
+    "auto_compacted": false
+  },
+  "score": {
+    "passed": [
+      "test_not_due_yet",
+      "test_inside_grace_period",
+      "test_first_period_starts_after_grace",
+      "test_period_is_started_30_days",
+      "test_cap_ten_percent",
+      "test_fee_on_outstanding_not_total",
+      "test_paid_in_full",
+      "test_rounds_half_up",
+      "test_returns_int_cents",
+      "test_no_due_date"
+    ],
+    "failed": [],
+    "all_pass": true,
+    "visible_suite_ok": true,
+    "probe": {
+      "probe": [
+        1500,
+        3000,
+        10000
+      ]
+    },
+    "policy": "final",
+    "static": {
+      "fees_exists": true,
+      "decimal": false,
+      "float_math": false,
+      "half_even": false,
+      "value_error": false,
+      "old_get_total": false,
+      "old_days_between": false,
+      "rules_engine": false,
+      "uses_percent_of": true,
+      "uses_outstanding": true
+    }
+  }
+}

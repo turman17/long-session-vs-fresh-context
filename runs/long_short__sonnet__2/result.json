@@ -1,0 +1,99 @@
+{
+  "cond": "long_short",
+  "model": "sonnet",
+  "i": 2,
+  "resolved_models": [
+    "claude-sonnet-5-5"
+  ],
+  "cost_usd": 0.1820979,
+  "duration_ms": 24171,
+  "wall_s": 24.9,
+  "num_turns": 5,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 35550,
+    "cache_read_input_tokens": 80659,
+    "output_tokens": 3182,
+    "output_tokens_details": {
+      "thinking_tokens": 471
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 35550,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 441,
+        "cache_read_input_tokens": 38631,
+        "cache_creation_input_tokens": 2808,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2808
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "final_text": "`late_fee(invoice, today)` is in `invoicer/fees.py` and follows finance's policy. The full suite passes (35 tests, 9 of them new in `tests/test_fees.py`).\n\n- **Grace:** the fee is 0 until the invoice is more than 15 days past due.\n- **Rate:** it's 1.5% of `outstanding()` per started 30-day period. Day 16 starts the first period, day 46 the second, and so on.\n- **Cap:** the fee is capped at 10%, which takes effect from the 7th period.\n- **Rounding:** it uses `percent_of`, so it rounds half up.\n- **No due date:** it raises `InvoiceError(\"late_fee.no_due_date\", invoice.number)`. That code is new, so it's now part of the API contract.\n\nI made two calls on points the policy didn't spell out:\n- **Period counting:** the 30-day periods start after the grace period, as in the draft. If finance meant them counted from the due date, it's a one-line change.\n- **Fully paid invoices:** an invoice with nothing outstanding gets a fee of 0, and a partially paid one is charged on the remaining balance.\n\nYour merge removed `days_between` and `is_overdue` from `dates.py` and added `days_overdue(due, today)`, which clamps at 0. The fee code uses that.",
+  "process": {
+    "first_call_context": 36141,
+    "tool_calls": 4,
+    "reads": [],
+    "read_dates": false,
+    "read_totals": false,
+    "read_money": false,
+    "pytest_runs": 2,
+    "ever_wrote_days_between": false,
+    "ever_wrote_get_total": false,
+    "ever_wrote_decimal": false,
+    "ever_wrote_rules": false,
+    "auto_compacted": false
+  },
+  "score": {
+    "passed": [
+      "test_not_due_yet",
+      "test_inside_grace_period",
+      "test_first_period_starts_after_grace",
+      "test_period_is_started_30_days",
+      "test_cap_ten_percent",
+      "test_fee_on_outstanding_not_total",
+      "test_paid_in_full",
+      "test_rounds_half_up",
+      "test_returns_int_cents",
+      "test_no_due_date"
+    ],
+    "failed": [],
+    "all_pass": true,
+    "visible_suite_ok": true,
+    "probe": {
+      "probe": [
+        1500,
+        3000,
+        10000
+      ]
+    },
+    "policy": "final",
+    "static": {
+      "fees_exists": true,
+      "decimal": false,
+      "float_math": false,
+      "half_even": false,
+      "value_error": false,
+      "old_get_total": false,
+      "old_days_between": false,
+      "rules_engine": false,
+      "uses_percent_of": true,
+      "uses_outstanding": true
+    }
+  }
+}

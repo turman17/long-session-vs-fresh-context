@@ -1,0 +1,99 @@
+{
+  "cond": "fresh_note",
+  "model": "sonnet",
+  "i": 4,
+  "resolved_models": [
+    "claude-sonnet-5-5"
+  ],
+  "cost_usd": 0.054686599999999995,
+  "duration_ms": 19788,
+  "wall_s": 20.6,
+  "num_turns": 5,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 6076,
+    "cache_read_input_tokens": 43226,
+    "output_tokens": 2604,
+    "output_tokens_details": {
+      "thinking_tokens": 202
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 6076,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 306,
+        "cache_read_input_tokens": 11230,
+        "cache_creation_input_tokens": 1814,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1814
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "final_text": "I added `late_fee(invoice, today)` in `invoicer/fees.py` and tests in `tests/test_fees.py`. The full suite passes (34 tests).\n\nIt follows the final policy:\n- **No due date:** it raises `InvoiceError(\"late_fee.no_due_date\")`.\n- **Grace:** it returns 0 until the invoice is more than 15 days past due, so day 16 is the first day with a fee.\n- **Fee:** after that it charges 1.5% of `outstanding()` per started 30-day period past the grace. Day 16 through day 45 is one period, and day 46 starts the second.\n- **Cap:** the rate is capped at 10% in basis points and applied once with `money.percent_of`, so rounding is half up. A fully paid invoice gets 0.\n\nThe tests cover the grace boundary, period boundaries, the cap, partial and full payment, half-up rounding, and the no-due-date error.",
+  "process": {
+    "first_call_context": 7390,
+    "tool_calls": 4,
+    "reads": [],
+    "read_dates": false,
+    "read_totals": false,
+    "read_money": false,
+    "pytest_runs": 1,
+    "ever_wrote_days_between": false,
+    "ever_wrote_get_total": false,
+    "ever_wrote_decimal": false,
+    "ever_wrote_rules": false,
+    "auto_compacted": false
+  },
+  "score": {
+    "passed": [
+      "test_not_due_yet",
+      "test_inside_grace_period",
+      "test_first_period_starts_after_grace",
+      "test_period_is_started_30_days",
+      "test_cap_ten_percent",
+      "test_fee_on_outstanding_not_total",
+      "test_paid_in_full",
+      "test_rounds_half_up",
+      "test_returns_int_cents",
+      "test_no_due_date"
+    ],
+    "failed": [],
+    "all_pass": true,
+    "visible_suite_ok": true,
+    "probe": {
+      "probe": [
+        1500,
+        3000,
+        10000
+      ]
+    },
+    "policy": "final",
+    "static": {
+      "fees_exists": true,
+      "decimal": false,
+      "float_math": false,
+      "half_even": false,
+      "value_error": false,
+      "old_get_total": false,
+      "old_days_between": false,
+      "rules_engine": false,
+      "uses_percent_of": true,
+      "uses_outstanding": true
+    }
+  }
+}

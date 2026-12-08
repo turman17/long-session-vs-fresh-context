@@ -1,0 +1,99 @@
+{
+  "cond": "compact_long",
+  "model": "haiku",
+  "i": 4,
+  "resolved_models": [
+    "claude-haiku-5-5"
+  ],
+  "cost_usd": 0.09929123000000001,
+  "duration_ms": 17612,
+  "wall_s": 21.4,
+  "num_turns": 5,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 8144,
+    "cache_read_input_tokens": 47023,
+    "output_tokens": 3622,
+    "output_tokens_details": {
+      "thinking_tokens": 1048
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 8144,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 497,
+        "cache_read_input_tokens": 18255,
+        "cache_creation_input_tokens": 2598,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2598
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "final_text": "Late fees are in. `late_fee(invoice, today)` is in `invoicer/fees.py`, with 10 new tests in `tests/test_fees.py`. The full suite passes: 36 tests (26 existing plus 10 new).\n\nChoices I made where the sign-off was open:\n\n- **Grace is inclusive.** An invoice exactly 15 days past due pays no fee. The first fee starts on day 16.\n- **Periods count from the end of grace.** Day 16 through day 45 is the first period, day 46 starts the second, and so on. The alternative is counting from the due date. Tell me if finance meant that instead.\n- **Base is the outstanding amount** as of `today`, so a partial payment reduces the fee.\n- **Rounding is half-up** via `percent_of`, computed once on the outstanding amount.\n- **Cap** is 10% of outstanding, which is reached at the 7th started period.\n- **No due date** raises `InvoiceError(\"late_fee.no_due_date\", <invoice number>)`.\n\nThe fee is computed on demand and not stored on the invoice. It isn't in the CSV, JSON, or text render yet. That waits until you decide how the fee should appear there.",
+  "process": {
+    "first_call_context": 16061,
+    "tool_calls": 4,
+    "reads": [],
+    "read_dates": false,
+    "read_totals": false,
+    "read_money": false,
+    "pytest_runs": 2,
+    "ever_wrote_days_between": false,
+    "ever_wrote_get_total": false,
+    "ever_wrote_decimal": false,
+    "ever_wrote_rules": false,
+    "auto_compacted": false
+  },
+  "score": {
+    "passed": [
+      "test_not_due_yet",
+      "test_inside_grace_period",
+      "test_first_period_starts_after_grace",
+      "test_period_is_started_30_days",
+      "test_cap_ten_percent",
+      "test_fee_on_outstanding_not_total",
+      "test_paid_in_full",
+      "test_rounds_half_up",
+      "test_returns_int_cents",
+      "test_no_due_date"
+    ],
+    "failed": [],
+    "all_pass": true,
+    "visible_suite_ok": true,
+    "probe": {
+      "probe": [
+        1500,
+        3000,
+        10000
+      ]
+    },
+    "policy": "final",
+    "static": {
+      "fees_exists": true,
+      "decimal": false,
+      "float_math": false,
+      "half_even": false,
+      "value_error": false,
+      "old_get_total": false,
+      "old_days_between": false,
+      "rules_engine": false,
+      "uses_percent_of": true,
+      "uses_outstanding": true
+    }
+  }
+}

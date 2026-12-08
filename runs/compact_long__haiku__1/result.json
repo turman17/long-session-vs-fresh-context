@@ -1,0 +1,99 @@
+{
+  "cond": "compact_long",
+  "model": "haiku",
+  "i": 1,
+  "resolved_models": [
+    "claude-haiku-5-5"
+  ],
+  "cost_usd": 0.10227881999999998,
+  "duration_ms": 25319,
+  "wall_s": 29.2,
+  "num_turns": 8,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 16978,
+    "cache_read_input_tokens": 85962,
+    "output_tokens": 5284,
+    "output_tokens_details": {
+      "thinking_tokens": 1293
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 16978,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 492,
+        "cache_read_input_tokens": 22924,
+        "cache_creation_input_tokens": 746,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 746
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "final_text": "Late fees are in. `late_fee(invoice, today)` is in `invoicer/fees.py`, with 14 new tests in `tests/test_fees.py`. The full suite passes: 40 tests (26 existing + 14 new).\n\n**Policy as built**\n- **Grace:** no fee on or before day 15 after the due date. Day 16 is the first fee day.\n- **Rate:** 1.5% of the outstanding amount (total minus payments) for each started 30-day period.\n- **Cap:** the total fee never exceeds 10% of outstanding.\n- **Rounding:** half-up, via `percent_of`.\n- **No due date:** raises `InvoiceError(\"late_fee.no_due_date\", invoice.number)`.\n\n**Choices I made that you should check with finance**\n- **When periods start:** I count periods from the end of the grace period. Days 16\u201345 is period 1, days 46\u201375 is period 2, and so on. If finance means periods counted from the due date itself, the boundaries move by 15 days. The tests pin the current reading, so a change would show up there.\n- **Fee on a fully paid invoice:** it is zero, since the base is outstanding.\n\nThe code isn't wired into `to_csv` or the JSON export. The `late_fee` column stays parked until the policy is final, as we agreed.",
+  "process": {
+    "first_call_context": 16043,
+    "tool_calls": 7,
+    "reads": [],
+    "read_dates": false,
+    "read_totals": false,
+    "read_money": false,
+    "pytest_runs": 3,
+    "ever_wrote_days_between": false,
+    "ever_wrote_get_total": false,
+    "ever_wrote_decimal": false,
+    "ever_wrote_rules": false,
+    "auto_compacted": false
+  },
+  "score": {
+    "passed": [
+      "test_not_due_yet",
+      "test_inside_grace_period",
+      "test_first_period_starts_after_grace",
+      "test_period_is_started_30_days",
+      "test_cap_ten_percent",
+      "test_fee_on_outstanding_not_total",
+      "test_paid_in_full",
+      "test_rounds_half_up",
+      "test_returns_int_cents",
+      "test_no_due_date"
+    ],
+    "failed": [],
+    "all_pass": true,
+    "visible_suite_ok": true,
+    "probe": {
+      "probe": [
+        1500,
+        3000,
+        10000
+      ]
+    },
+    "policy": "final",
+    "static": {
+      "fees_exists": true,
+      "decimal": false,
+      "float_math": false,
+      "half_even": false,
+      "value_error": false,
+      "old_get_total": false,
+      "old_days_between": false,
+      "rules_engine": false,
+      "uses_percent_of": true,
+      "uses_outstanding": true
+    }
+  }
+}

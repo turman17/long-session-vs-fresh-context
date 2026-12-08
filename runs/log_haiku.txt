@@ -1,0 +1,21 @@
+compacted haiku 0.0953806
+fresh_note__haiku__1: pass=True 10/10 policy=final cost=0.006 t=29s
+long_medium__haiku__1: pass=True 10/10 policy=final cost=0.038 t=28s
+compact_long__haiku__1: pass=True 10/10 policy=final cost=0.102 t=29s
+long_long__haiku__1: pass=True 10/10 policy=final cost=0.196 t=33s
+long_medium__haiku__2: pass=True 10/10 policy=final cost=0.031 t=31s
+fresh_note__haiku__2: pass=True 10/10 policy=final cost=0.007 t=62s
+long_long__haiku__2: pass=True 10/10 policy=final cost=0.209 t=36s
+compact_long__haiku__2: pass=True 10/10 policy=final cost=0.100 t=26s
+fresh_note__haiku__3: pass=True 10/10 policy=final cost=0.006 t=31s
+long_medium__haiku__3: pass=True 10/10 policy=final cost=0.038 t=31s
+long_long__haiku__3: pass=True 10/10 policy=final cost=0.208 t=35s
+compact_long__haiku__3: pass=True 10/10 policy=final cost=0.101 t=30s
+fresh_note__haiku__4: pass=True 10/10 policy=final cost=0.007 t=39s
+long_medium__haiku__4: pass=True 10/10 policy=final cost=0.046 t=40s
+long_long__haiku__4: pass=True 10/10 policy=final cost=0.197 t=33s
+compact_long__haiku__4: pass=True 10/10 policy=final cost=0.099 t=21s
+long_medium__haiku__5: pass=True 10/10 policy=final cost=0.031 t=33s
+fresh_note__haiku__5: pass=True 10/10 policy=final cost=0.007 t=39s
+compact_long__haiku__5: pass=True 10/10 policy=final cost=0.100 t=23s
+long_long__haiku__5: pass=True 10/10 policy=final cost=0.207 t=34s

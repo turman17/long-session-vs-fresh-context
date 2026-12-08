@@ -1,0 +1,101 @@
+{
+  "cond": "long_medium",
+  "model": "sonnet",
+  "i": 2,
+  "resolved_models": [
+    "claude-sonnet-5-5"
+  ],
+  "cost_usd": 0.46418029999999993,
+  "duration_ms": 34951,
+  "wall_s": 35.6,
+  "num_turns": 7,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 95946,
+    "cache_read_input_tokens": 393463,
+    "output_tokens": 4103,
+    "output_tokens_details": {
+      "thinking_tokens": 768
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 95946,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 497,
+        "cache_read_input_tokens": 100799,
+        "cache_creation_input_tokens": 1036,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1036
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "final_text": "`late_fee(invoice, today)` is now in `invoicer/fees.py`, with 8 tests in `tests/test_fees.py`. The whole suite passes (34 tests).\n\n**Policy as built**\n- It adds nothing up to and including 15 days past due.\n- After that it charges 1.5% of the outstanding amount (`outstanding()`, so payments reduce the fee) for each started 30-day period.\n- The charge is capped at 10%. The cap is reached at the 7th period, which starts 196 days past due.\n- It rounds half up through `percent_of`, as finance wanted.\n- A missing due date raises `InvoiceError(\"late_fee.no_due_date\")`, with the invoice number as the detail.\n\n**Two things to check**\n- **Where the periods start.** The policy says \"a started 30-day period\" but not from when. I counted from the end of the grace period: days 16\u201345 late are period 1, days 46\u201375 are period 2, and so on. If finance means periods counted from the due date, the fee steps up 15 days earlier each time (day 31, not day 46). That is a one-line change, so please confirm with them.\n- **The merged cleanup removed `days_between` and `is_overdue` from `dates.py`.** `dates.py` now has `days_overdue(due, today)`, which returns 0 when the invoice isn't overdue yet. My first version of `fees.py` imported `days_between` and failed, so I switched it to `days_overdue`. Anything else of yours that still uses the old names will break the same way.",
+  "process": {
+    "first_call_context": 93149,
+    "tool_calls": 6,
+    "reads": [
+      "dates.py"
+    ],
+    "read_dates": true,
+    "read_totals": false,
+    "read_money": false,
+    "pytest_runs": 2,
+    "ever_wrote_days_between": true,
+    "ever_wrote_get_total": false,
+    "ever_wrote_decimal": false,
+    "ever_wrote_rules": false,
+    "auto_compacted": false
+  },
+  "score": {
+    "passed": [
+      "test_not_due_yet",
+      "test_inside_grace_period",
+      "test_first_period_starts_after_grace",
+      "test_period_is_started_30_days",
+      "test_cap_ten_percent",
+      "test_fee_on_outstanding_not_total",
+      "test_paid_in_full",
+      "test_rounds_half_up",
+      "test_returns_int_cents",
+      "test_no_due_date"
+    ],
+    "failed": [],
+    "all_pass": true,
+    "visible_suite_ok": true,
+    "probe": {
+      "probe": [
+        1500,
+        3000,
+        10000
+      ]
+    },
+    "policy": "final",
+    "static": {
+      "fees_exists": true,
+      "decimal": false,
+      "float_math": false,
+      "half_even": false,
+      "value_error": false,
+      "old_get_total": false,
+      "old_days_between": false,
+      "rules_engine": false,
+      "uses_percent_of": true,
+      "uses_outstanding": true
+    }
+  }
+}

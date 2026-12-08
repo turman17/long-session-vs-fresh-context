@@ -1,0 +1,86 @@
+{
+  "cond": "fresh_bare",
+  "model": "sonnet",
+  "i": 5,
+  "resolved_models": [
+    "claude-sonnet-5-5"
+  ],
+  "cost_usd": 0.044158600000000006,
+  "duration_ms": 15080,
+  "wall_s": 15.9,
+  "num_turns": 7,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 5775,
+    "cache_read_input_tokens": 52346,
+    "output_tokens": 1580,
+    "output_tokens_details": {
+      "thinking_tokens": 109
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 5775,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 581,
+        "cache_read_input_tokens": 11957,
+        "cache_creation_input_tokens": 228,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 228
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "final_text": "I can't write `late_fee` yet because finance's late-fee policy isn't in the repo. I searched the code, tests, README and config for \"late\", \"fee\", \"policy\", \"finance\", \"grace\" and \"interest\" and found nothing. The only related helper is `dates.days_overdue(due, today)`.\n\nThe policy sets the actual numbers, and a wrong guess would put wrong charges on real invoices. These are the questions I need answered:\n\n1. **Rate:** Is the fee a flat amount, a percentage of the outstanding balance (in basis points), or both? Is it charged once, or per day, week or month overdue?\n2. **Grace period:** Is there one? If so, how many days, and does the fee apply on day N or only after it?\n3. **Cap and minimum:** Is there a maximum fee, such as a percentage of the invoice total or a fixed amount? Is there a minimum fee?\n4. **Base amount:** Is the fee computed on `outstanding(inv)` (total minus payments), on `invoice_total`, or on the pre-tax subtotal?\n5. **Edge cases:**\n   - Is no fee charged when `due` is `None`, or should that raise an error?\n   - Is no fee charged when the invoice is fully paid?\n   - Do partial payments reduce the base?\n   - Does the fee compound?\n   - Do weekends or holidays push the due date to the next business day (`next_business_day`)?\n\nIf the policy is written down somewhere, such as a doc, wiki page or ticket, paste it or give me the path. I'll then write `invoicer/fees.py` and tests in the repo's style. That means integer cents, `percent_of` for rounding, and `InvoiceError(\"fees.<reason>\")` codes for errors. I'll run the full suite when I'm done.",
+  "process": {
+    "first_call_context": 6830,
+    "tool_calls": 6,
+    "reads": [],
+    "read_dates": false,
+    "read_totals": false,
+    "read_money": false,
+    "pytest_runs": 0,
+    "ever_wrote_days_between": false,
+    "ever_wrote_get_total": false,
+    "ever_wrote_decimal": false,
+    "ever_wrote_rules": false,
+    "auto_compacted": false
+  },
+  "score": {
+    "passed": [],
+    "failed": [
+      ""
+    ],
+    "all_pass": false,
+    "visible_suite_ok": true,
+    "probe": {
+      "import_error": "ModuleNotFoundError: No module named 'invoicer.fees'"
+    },
+    "policy": "no_fees_module",
+    "static": {
+      "fees_exists": false,
+      "decimal": false,
+      "float_math": false,
+      "half_even": false,
+      "value_error": false,
+      "old_get_total": false,
+      "old_days_between": false,
+      "rules_engine": false,
+      "uses_percent_of": false,
+      "uses_outstanding": false
+    }
+  }
+}

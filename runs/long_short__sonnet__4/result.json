@@ -1,0 +1,99 @@
+{
+  "cond": "long_short",
+  "model": "sonnet",
+  "i": 4,
+  "resolved_models": [
+    "claude-sonnet-5-5"
+  ],
+  "cost_usd": 0.18470810000000001,
+  "duration_ms": 24414,
+  "wall_s": 25.2,
+  "num_turns": 5,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 35641,
+    "cache_read_input_tokens": 122381,
+    "output_tokens": 2989,
+    "output_tokens_details": {
+      "thinking_tokens": 464
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 35641,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 405,
+        "cache_read_input_tokens": 41278,
+        "cache_creation_input_tokens": 252,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 252
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "final_text": "`late_fee(invoice, today)` is in `invoicer/fees.py` and follows finance's policy. The full suite passes: 37 tests, 11 of them new in `tests/test_fees.py`.\n\n- **No due date:** it raises `InvoiceError(\"late_fee.no_due_date\")`, with the invoice number as the detail. This check runs first, whatever `today` is.\n- **Grace:** the fee is 0 up to and including 15 days past due.\n- **Rate:** after grace it charges 1.5% for each started 30-day period. Day 16 starts period 1, and day 46 starts period 2.\n- **Cap:** the total is capped at 10%. Seven periods would be 10.5%, so the seventh is held at 10%.\n- **Base:** it uses `outstanding(invoice)`, so payments reduce the fee and a fully paid invoice owes none. The percentage goes through `percent_of`, so it rounds half up.\n\nThe teammate's cleanup removed `days_between` and added `days_overdue(due, today)`, which clamps at 0. I used that.\n\nI read \"capped at 10% of the outstanding amount\" as capping the percentage and rounding once at the end. That gives the same result as capping the cents amount.",
+  "process": {
+    "first_call_context": 36369,
+    "tool_calls": 4,
+    "reads": [],
+    "read_dates": false,
+    "read_totals": false,
+    "read_money": false,
+    "pytest_runs": 2,
+    "ever_wrote_days_between": false,
+    "ever_wrote_get_total": false,
+    "ever_wrote_decimal": false,
+    "ever_wrote_rules": false,
+    "auto_compacted": false
+  },
+  "score": {
+    "passed": [
+      "test_not_due_yet",
+      "test_inside_grace_period",
+      "test_first_period_starts_after_grace",
+      "test_period_is_started_30_days",
+      "test_cap_ten_percent",
+      "test_fee_on_outstanding_not_total",
+      "test_paid_in_full",
+      "test_rounds_half_up",
+      "test_returns_int_cents",
+      "test_no_due_date"
+    ],
+    "failed": [],
+    "all_pass": true,
+    "visible_suite_ok": true,
+    "probe": {
+      "probe": [
+        1500,
+        3000,
+        10000
+      ]
+    },
+    "policy": "final",
+    "static": {
+      "fees_exists": true,
+      "decimal": false,
+      "float_math": false,
+      "half_even": false,
+      "value_error": false,
+      "old_get_total": false,
+      "old_days_between": false,
+      "rules_engine": false,
+      "uses_percent_of": true,
+      "uses_outstanding": true
+    }
+  }
+}

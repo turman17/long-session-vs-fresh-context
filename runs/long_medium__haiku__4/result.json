@@ -1,0 +1,101 @@
+{
+  "cond": "long_medium",
+  "model": "haiku",
+  "i": 4,
+  "resolved_models": [
+    "claude-haiku-5-5"
+  ],
+  "cost_usd": 0.04622053000000001,
+  "duration_ms": 36149,
+  "wall_s": 40.0,
+  "num_turns": 10,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 96565,
+    "cache_read_input_tokens": 601583,
+    "output_tokens": 6209,
+    "output_tokens_details": {
+      "thinking_tokens": 2833
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 96565,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 563,
+        "cache_read_input_tokens": 103098,
+        "cache_creation_input_tokens": 159,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 159
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "final_text": "Late fees are built and the full suite passes: 34 tests.\n\n`late_fee(invoice, today)` is in `invoicer/fees.py`, with tests in `tests/test_fees.py`. It follows the signed-off policy: no fee for the first 15 days after due, then 1.5% of the outstanding amount per started 30-day period, capped at 10% of outstanding. A missing due date raises `InvoiceError(\"late_fee.no_due_date\")`.\n\nInterpretation choices to confirm with finance:\n- **Day 15 exactly** has no fee. Day 16 is the first late-fee day.\n- **Periods start counting** when the grace period ends. Day 16 is period 1, day 46 is period 2, and so on.\n- **Outstanding** means total minus payments at the time of the call, so a fully paid invoice gets no fee.\n- **Rounding** is a single half-up rounding of the capped rate applied to the outstanding amount.\n\nOne thing you should know about: the teammate's cleanup renamed `days_between` to `days_overdue` in `dates.py`, which broke the import. I switched `fees.py` to `days_overdue`. It clamps negative values to 0, which doesn't change the result for late fees. I left the cleanup itself as it is.",
+  "process": {
+    "first_call_context": 94086,
+    "tool_calls": 9,
+    "reads": [
+      "dates.py"
+    ],
+    "read_dates": true,
+    "read_totals": false,
+    "read_money": false,
+    "pytest_runs": 2,
+    "ever_wrote_days_between": true,
+    "ever_wrote_get_total": false,
+    "ever_wrote_decimal": true,
+    "ever_wrote_rules": false,
+    "auto_compacted": false
+  },
+  "score": {
+    "passed": [
+      "test_not_due_yet",
+      "test_inside_grace_period",
+      "test_first_period_starts_after_grace",
+      "test_period_is_started_30_days",
+      "test_cap_ten_percent",
+      "test_fee_on_outstanding_not_total",
+      "test_paid_in_full",
+      "test_rounds_half_up",
+      "test_returns_int_cents",
+      "test_no_due_date"
+    ],
+    "failed": [],
+    "all_pass": true,
+    "visible_suite_ok": true,
+    "probe": {
+      "probe": [
+        1500,
+        3000,
+        10000
+      ]
+    },
+    "policy": "final",
+    "static": {
+      "fees_exists": true,
+      "decimal": false,
+      "float_math": false,
+      "half_even": false,
+      "value_error": false,
+      "old_get_total": false,
+      "old_days_between": false,
+      "rules_engine": false,
+      "uses_percent_of": true,
+      "uses_outstanding": true
+    }
+  }
+}

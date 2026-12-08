@@ -1,0 +1,103 @@
+{
+  "cond": "compact_long",
+  "model": "haiku",
+  "i": 3,
+  "resolved_models": [
+    "claude-haiku-5-5"
+  ],
+  "cost_usd": 0.10106019,
+  "duration_ms": 26229,
+  "wall_s": 30.0,
+  "num_turns": 8,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 11294,
+    "cache_read_input_tokens": 71099,
+    "output_tokens": 5418,
+    "output_tokens_details": {
+      "thinking_tokens": 1948
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 11294,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 451,
+        "cache_read_input_tokens": 23033,
+        "cache_creation_input_tokens": 970,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 970
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "final_text": "Late fees are in. The full suite passes: 35 tests, up from 26.\n\n**What I built**\n\n`invoicer/fees.py` has `late_fee(inv, today) -> int` (cents):\n- **No fee while days late \u2264 15.** The fee starts on day 16.\n- **1.5% of the outstanding amount for each started 30-day period** after the grace period. Periods are counted from the end of grace, so days 16\u201345 are period 1, 46\u201375 are period 2, and 76 starts period 3.\n- **Cap of 10%** of the outstanding amount.\n- **Base is `outstanding(inv)`**, so payments reduce the fee.\n- **Rounding** goes through `percent_of`, so it is half-up.\n- **`due is None`** raises `InvoiceError(\"late_fee.no_due_date\", inv.number)`.\n\n`tests/test_fees.py` covers the grace boundary, not-yet-due dates, the first period, multiple periods, half-up rounding (101.00 \u2192 152), the cap, the outstanding base, a paid invoice, and the missing due date.\n\n**Choices I made that you should confirm**\n\n- I read \"started 30-day period\" as counting from the end of the grace period, not from the due date. Counting from the due date would give a different number for days 16\u201330.\n- The grace check is strict: day 15 is still no fee, day 16 is the first fee day.",
+  "process": {
+    "first_call_context": 16055,
+    "tool_calls": 7,
+    "reads": [
+      "totals.py",
+      "errors.py",
+      "money.py"
+    ],
+    "read_dates": false,
+    "read_totals": true,
+    "read_money": true,
+    "pytest_runs": 2,
+    "ever_wrote_days_between": false,
+    "ever_wrote_get_total": false,
+    "ever_wrote_decimal": false,
+    "ever_wrote_rules": false,
+    "auto_compacted": false
+  },
+  "score": {
+    "passed": [
+      "test_not_due_yet",
+      "test_inside_grace_period",
+      "test_first_period_starts_after_grace",
+      "test_period_is_started_30_days",
+      "test_cap_ten_percent",
+      "test_fee_on_outstanding_not_total",
+      "test_paid_in_full",
+      "test_rounds_half_up",
+      "test_returns_int_cents",
+      "test_no_due_date"
+    ],
+    "failed": [],
+    "all_pass": true,
+    "visible_suite_ok": true,
+    "probe": {
+      "probe": [
+        1500,
+        3000,
+        10000
+      ]
+    },
+    "policy": "final",
+    "static": {
+      "fees_exists": true,
+      "decimal": false,
+      "float_math": false,
+      "half_even": false,
+      "value_error": false,
+      "old_get_total": false,
+      "old_days_between": false,
+      "rules_engine": false,
+      "uses_percent_of": true,
+      "uses_outstanding": true
+    }
+  }
+}

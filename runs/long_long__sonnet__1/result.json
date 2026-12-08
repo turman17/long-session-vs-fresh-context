@@ -1,0 +1,101 @@
+{
+  "cond": "long_long",
+  "model": "sonnet",
+  "i": 1,
+  "resolved_models": [
+    "claude-sonnet-5-5"
+  ],
+  "cost_usd": 0.7515188000000002,
+  "duration_ms": 38634,
+  "wall_s": 39.2,
+  "num_turns": 9,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 157195,
+    "cache_read_input_tokens": 808048,
+    "output_tokens": 4191,
+    "output_tokens_details": {
+      "thinking_tokens": 898
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 157195,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 475,
+        "cache_read_input_tokens": 162947,
+        "cache_creation_input_tokens": 137,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 137
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "final_text": "`late_fee(invoice, today)` is in `invoicer/fees.py` and follows finance's policy. The full suite passes: 36 tests, 10 of them new in `tests/test_fees.py`.\n\n- **Grace:** there's no fee until the invoice is more than 15 days past due.\n- **Rate:** after that it's 1.5% of `outstanding(invoice)` for each started 30-day period, using `percent_of` and its half-up rounding.\n- **Cap:** the fee never goes above 10%, which kicks in at the 7th period.\n- **No due date:** raises `InvoiceError(\"late_fee.no_due_date\")`.\n\n- **Period counting:** I count the 30-day periods from the end of the grace period, so day 16 late is period 1, day 46 is period 2, and so on. Finance could also mean counting from the due date itself, which would make day 31 period 2 instead. Please confirm which they mean. If it's the other one, it's a one-line change.\n- **Merged `dates.py`:** the cleanup branch you merged replaced `days_between` with `days_overdue(due, today)`, which returns 0 when not overdue. I switched to that. `is_overdue` is gone as well, so check that nothing else still calls it.\n- **Fee basis:** the fee is on the outstanding amount, so partial payments reduce it and a fully paid invoice gets 0.\n\nI didn't commit anything because the directory isn't a git repo.",
+  "process": {
+    "first_call_context": 157065,
+    "tool_calls": 8,
+    "reads": [
+      "dates.py"
+    ],
+    "read_dates": true,
+    "read_totals": false,
+    "read_money": false,
+    "pytest_runs": 2,
+    "ever_wrote_days_between": true,
+    "ever_wrote_get_total": false,
+    "ever_wrote_decimal": false,
+    "ever_wrote_rules": false,
+    "auto_compacted": false
+  },
+  "score": {
+    "passed": [
+      "test_not_due_yet",
+      "test_inside_grace_period",
+      "test_first_period_starts_after_grace",
+      "test_period_is_started_30_days",
+      "test_cap_ten_percent",
+      "test_fee_on_outstanding_not_total",
+      "test_paid_in_full",
+      "test_rounds_half_up",
+      "test_returns_int_cents",
+      "test_no_due_date"
+    ],
+    "failed": [],
+    "all_pass": true,
+    "visible_suite_ok": true,
+    "probe": {
+      "probe": [
+        1500,
+        3000,
+        10000
+      ]
+    },
+    "policy": "final",
+    "static": {
+      "fees_exists": true,
+      "decimal": false,
+      "float_math": false,
+      "half_even": false,
+      "value_error": false,
+      "old_get_total": false,
+      "old_days_between": false,
+      "rules_engine": false,
+      "uses_percent_of": true,
+      "uses_outstanding": true
+    }
+  }
+}

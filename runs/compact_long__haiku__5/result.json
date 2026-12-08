@@ -1,0 +1,99 @@
+{
+  "cond": "compact_long",
+  "model": "haiku",
+  "i": 5,
+  "resolved_models": [
+    "claude-haiku-5-5"
+  ],
+  "cost_usd": 0.09967919,
+  "duration_ms": 19524,
+  "wall_s": 23.4,
+  "num_turns": 5,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 9185,
+    "cache_read_input_tokens": 47449,
+    "output_tokens": 3973,
+    "output_tokens_details": {
+      "thinking_tokens": 1454
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 9185,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 449,
+        "cache_read_input_tokens": 18693,
+        "cache_creation_input_tokens": 3201,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3201
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "final_text": "Late fees are in `invoicer/fees.py` as `late_fee(invoice, today)`, with tests in `tests/test_fees.py`. The full suite passes: 37 tests (26 existing + 11 new).\n\n**Policy as built:**\n- **Grace:** no fee while the invoice is 15 days late or less. The fee starts on day 16.\n- **Rate:** 1.5% of the outstanding amount per started 30-day period, counted from the end of grace. Days 16\u201345 are one period, day 46 starts the second.\n- **Cap:** total fee is at most 10% of the outstanding amount.\n- **Base:** outstanding amount (total minus payments), so partial payments reduce the fee.\n- **Rounding:** via `percent_of`, so half-up to the whole cent.\n- **No due date:** raises `InvoiceError(\"late_fee.no_due_date\", invoice.number)`.\n- It returns 0 when the invoice is fully paid.\n\n**Readings I chose that finance should confirm:**\n1. \"More than 15 days\" is strict, so day 15 has no fee and day 16 does.\n2. Periods start counting at the end of the grace period, not at the due date. Those give the same periods only if the grace is subtracted, which is what the code does.\n3. The 10% cap applies to the total fee, not to each period.\n\nNothing else in the package was changed.",
+  "process": {
+    "first_call_context": 16049,
+    "tool_calls": 4,
+    "reads": [],
+    "read_dates": false,
+    "read_totals": false,
+    "read_money": false,
+    "pytest_runs": 2,
+    "ever_wrote_days_between": false,
+    "ever_wrote_get_total": false,
+    "ever_wrote_decimal": false,
+    "ever_wrote_rules": false,
+    "auto_compacted": false
+  },
+  "score": {
+    "passed": [
+      "test_not_due_yet",
+      "test_inside_grace_period",
+      "test_first_period_starts_after_grace",
+      "test_period_is_started_30_days",
+      "test_cap_ten_percent",
+      "test_fee_on_outstanding_not_total",
+      "test_paid_in_full",
+      "test_rounds_half_up",
+      "test_returns_int_cents",
+      "test_no_due_date"
+    ],
+    "failed": [],
+    "all_pass": true,
+    "visible_suite_ok": true,
+    "probe": {
+      "probe": [
+        1500,
+        3000,
+        10000
+      ]
+    },
+    "policy": "final",
+    "static": {
+      "fees_exists": true,
+      "decimal": false,
+      "float_math": false,
+      "half_even": false,
+      "value_error": false,
+      "old_get_total": false,
+      "old_days_between": false,
+      "rules_engine": false,
+      "uses_percent_of": true,
+      "uses_outstanding": true
+    }
+  }
+}

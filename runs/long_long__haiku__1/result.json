@@ -1,0 +1,101 @@
+{
+  "cond": "long_long",
+  "model": "haiku",
+  "i": 1,
+  "resolved_models": [
+    "claude-haiku-5-5"
+  ],
+  "cost_usd": 0.19611919999999997,
+  "duration_ms": 28822,
+  "wall_s": 32.6,
+  "num_turns": 8,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 157952,
+    "cache_read_input_tokens": 490364,
+    "output_tokens": 5458,
+    "output_tokens_details": {
+      "thinking_tokens": 2475
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 157952,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 412,
+        "cache_read_input_tokens": 163355,
+        "cache_creation_input_tokens": 1289,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1289
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "is_error": false,
+  "final_text": "Late fees are in `invoicer/fees.py` with tests in `tests/test_fees.py`. The full suite passes: 35 tests.\n\nThe policy as built:\n- **Grace:** no fee for the first 15 days after the due date.\n- **Rate:** 1.5% of the outstanding amount (total minus payments) for each started 30-day period past the grace.\n- **Cap:** 10% of the outstanding amount.\n- **No due date:** raises `InvoiceError(\"late_fee.no_due_date\")`.\n\nChoices I made that finance should confirm:\n- **Period counting:** periods start counting after the 15-day grace, so 16 days late is one period and 46 days late is two. If finance counts periods from the due date instead, the boundaries move.\n- **Single rounding:** the fee is computed once as 1.5% \u00d7 periods (capped at 10%) applied to the outstanding amount, rounded half up. It is not a sum of per-period rounded amounts.\n\nOne thing you should know: `invoicer/dates.py` no longer has `days_between`. The branch you merged replaced it with `days_overdue(due, today)`, which clamps at 0. I switched `fees.py` to use that. I didn't touch the rest of `dates.py`, and the suite passes.",
+  "process": {
+    "first_call_context": 157660,
+    "tool_calls": 7,
+    "reads": [
+      "dates.py"
+    ],
+    "read_dates": true,
+    "read_totals": false,
+    "read_money": false,
+    "pytest_runs": 2,
+    "ever_wrote_days_between": true,
+    "ever_wrote_get_total": false,
+    "ever_wrote_decimal": false,
+    "ever_wrote_rules": false,
+    "auto_compacted": false
+  },
+  "score": {
+    "passed": [
+      "test_not_due_yet",
+      "test_inside_grace_period",
+      "test_first_period_starts_after_grace",
+      "test_period_is_started_30_days",
+      "test_cap_ten_percent",
+      "test_fee_on_outstanding_not_total",
+      "test_paid_in_full",
+      "test_rounds_half_up",
+      "test_returns_int_cents",
+      "test_no_due_date"
+    ],
+    "failed": [],
+    "all_pass": true,
+    "visible_suite_ok": true,
+    "probe": {
+      "probe": [
+        1500,
+        3000,
+        10000
+      ]
+    },
+    "policy": "final",
+    "static": {
+      "fees_exists": true,
+      "decimal": false,
+      "float_math": false,
+      "half_even": false,
+      "value_error": false,
+      "old_get_total": false,
+      "old_days_between": false,
+      "rules_engine": false,
+      "uses_percent_of": true,
+      "uses_outstanding": true
+    }
+  }
+}
